@@ -2,6 +2,7 @@ package com.example.credit_processing_service.services;
 
 import com.example.credit_application_service.event.CreditDecisionEvent;
 import com.example.credit_application_service.event.CreditEvent;
+import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,8 +18,9 @@ public class CreditProcessingService {
     private final RabbitTemplate rabbitTemplate;
 
 
-    @KafkaListener(topics = "${kafka.topic-name}", groupId = "credit-processing-service")
+    @KafkaListener(topics = "credit-application", groupId = "credit-processing-service")
     public void processCredit(CreditEvent event) {
+        System.out.println(event);
         BigDecimal monthlyPayment = calculateMonthlyPayment(event.getAmount(), event.getDuration());
         BigDecimal totalMonthlyPayments = monthlyPayment.add(event.getLoad());
         boolean approved = totalMonthlyPayments.compareTo(event.getIncome().multiply(BigDecimal.valueOf(0.5))) <= 0;

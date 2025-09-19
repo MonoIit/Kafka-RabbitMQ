@@ -10,5 +10,5 @@ import lombok.NoArgsConstructor;
 public class CreditDecisionEvent {
 
     private Long id;
-    private boolean desicion;
+    private boolean approved;
 }

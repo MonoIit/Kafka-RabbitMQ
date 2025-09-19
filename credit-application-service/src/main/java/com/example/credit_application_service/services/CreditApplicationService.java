@@ -7,6 +7,7 @@ import com.example.credit_application_service.dto.CreditResponse;
 import com.example.credit_application_service.event.CreditDecisionEvent;
 import com.example.credit_application_service.event.CreditEvent;
 import com.example.credit_application_service.model.RequestStatus;
+import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,7 +22,7 @@ public class CreditApplicationService {
     private final CreditRepository repository;
     private final KafkaTemplate<String, CreditEvent> kafkaTemplate;
 
-    @Value("kafka.topic-name")
+    @Value("${kafka.topic.name}")
     private String KAFKA_TOPIC;
 
     public RequestStatus getRequest(Long id) {
@@ -42,9 +43,10 @@ public class CreditApplicationService {
 
     @RabbitListener(queues = "credit-decisions")
     public void handleCreditDecision(CreditDecisionEvent event) {
+        System.out.println(event);
         repository.findById(event.getId())
                 .ifPresent(entity -> {
-                    entity.setStatus(event.isDesicion() ?
+                    entity.setStatus(event.isApproved() ?
                             RequestStatus.APPROVED : RequestStatus.REJECTED);
                     repository.save(entity);
                 });

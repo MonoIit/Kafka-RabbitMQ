@@ -12,7 +12,6 @@ import java.math.BigInteger;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Embeddable
 public class CreditRequest {
 
     private BigDecimal amount;

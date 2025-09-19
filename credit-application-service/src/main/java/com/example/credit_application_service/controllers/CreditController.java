@@ -11,21 +11,21 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("api/credit-application/")
 @RequiredArgsConstructor
 public class CreditController {
-
-    private CreditApplicationService service;
+    private final CreditApplicationService serviceHuevice;
 
     @GetMapping("request/{id}")
     public RequestStatus getRequest(
             @PathVariable(name = "id") Long id
     ) {
-        return service.getRequest(id);
+        return serviceHuevice.getRequest(id);
     }
 
     @PostMapping("request")
     public CreditResponse postRequest(
             @RequestBody CreditRequest creditRequest
     ) {
-        Long id = service.addRequest(creditRequest);
+        System.out.println(creditRequest);
+        Long id = serviceHuevice.addRequest(creditRequest);
         return new CreditResponse(id);
     }
 }

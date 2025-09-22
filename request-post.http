@@ -1,0 +1,14 @@
+### Создание заявки на кредит
+POST http://localhost:8080/api/credit-application/request
+Content-Type: application/json
+
+{
+  "amount": 500000,
+  "duration": 36,
+  "income": 120000,
+  "load": 20000,
+  "rating": 4
+}
+
+### Получение статуса заявки по id
+GET http://localhost:8080/api/credit-application/request/1
